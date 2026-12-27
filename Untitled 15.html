@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIEGERATE - RAGEBAIT EDITION</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;900&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: #f5efe5;
+  color: #403326;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.game {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.logo {
+  font-size: clamp(48px, 11vw, 82px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  margin: 0;
+}
+
+.logo span { color: #a98c67; }
+
+.subtitle {
+  font-size: 13px;
+  color: #9a866f;
+  margin: 0 0 28px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat {
+  background: #fffaf2;
+  border: 1px solid #e9dfd0;
+  border-radius: 14px;
+  padding: 12px;
+  flex: 1;
+}
+
+.stat small {
+  display: block;
+  color: #a18c74;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 3px;
+}
+
+.progress {
+  height: 7px;
+  background: #e4d8c7;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #a98c67;
+  transition: width .3s;
+}
+
+.swatch {
+  height: 300px;
+  width: 100%;
+  border-radius: 22px;
+  border: 5px solid #fffaf2;
+  box-shadow: 0 8px 25px #6c51301c;
+  transition: background .3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.swatch-label {
+  background: #ffffffb8;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  backdrop-filter: blur(5px);
+}
+
+.question {
+  font-size: 20px;
+  font-weight: 900;
+  margin: 22px 0 16px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+button {
+  border: none;
+  padding: 19px 10px;
+  border-radius: 15px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.goated { background: #718a65; color: white; }
+.ragebait { background: #b66d60; color: white; }
+
+.result {
+  min-height: 95px;
+  margin: 18px 0 8px;
+  font-weight: 900;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.verdict {
+  font-size: 65px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.correct { color: #4d8c47; }
+.wrong { color: #d34848; }
+
+.verdict-text {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.hex {
+  color: #a18c74;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.footer {
+  color: #b2a18c;
+  font-size: 10px;
+  margin-top: 28px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.final-screen {
+  display: none;
+  background: #fffaf2;
+  border: 1px solid #e9dfd0;
+  padding: 30px 20px;
+  border-radius: 22px;
+  margin-top: 20px;
+}
+
+.final-screen h2 { font-size: 30px; }
+
+.final-score {
+  font-size: 60px;
+  font-weight: 900;
+  color: #a98c67;
+}
+
+.final-message {
+  font-weight: 700;
+  margin: 12px 0 25px;
+  line-height: 1.6;
+}
+
+.restart {
+  background: #403326;
+  color: white;
+  width: 100%;
+}
+
+.flash {
+  animation: flash .4s ease;
+}
+
+@keyframes flash {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+@media(max-width: 450px) {
+  .swatch { height: 240px; }
+  .logo { letter-spacing: -4px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<h1 class="logo">BIE<span>G</span>ERATE</h1>
+<p class="subtitle">THE ULTIMATE BEIGE TASTE TEST</p>
+
+<div class="stats">
+  <div class="stat">
+    <small>SCORE</small>
+    <strong id="score">0</strong>
+  </div>
+  <div class="stat">
+    <small>STREAK 🔥</small>
+    <strong id="streak">0</strong>
+  </div>
+  <div class="stat">
+    <small>ROUND</small>
+    <strong id="round">1/10</strong>
+  </div>
+</div>
+
+<div class="progress">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<div id="game-screen">
+
+  <div class="swatch" id="swatch">
+    <div class="swatch-label">RATE THIS BEIGE</div>
+  </div>
+
+  <p class="question">IS THIS SHADE GOATED OR RAGEBAIT?</p>
+
+  <div class="buttons">
+    <button class="goated" onclick="vote('goated')">
+      👍 GOATED
+    </button>
+    <button class="ragebait" onclick="vote('ragebait')">
+      😡 RAGEBAIT
+    </button>
+  </div>
+
+  <div class="result" id="result">
+    <span>Trust your beige instincts.</span>
+  </div>
+
+  <div class="hex" id="hex">??????</div>
+
+</div>
+
+<div class="final-screen" id="final-screen">
+  <h2>THE BEIGE COURT HAS SPOKEN.</h2>
+  <div class="final-score" id="final-score">0/10</div>
+  <div class="final-message" id="final-message"></div>
+  <button class="restart" onclick="restartGame()">
+    🔄 REPLAY THE SUFFERING
+  </button>
+</div>
+
+<div class="footer">
+100% BEIGE. 0% FAIRNESS. ABSOLUTELY NO MERCY.
+</div>
+
+</div>
+
+<script>
+
+const shades = [
+["Vanilla Cream","#F3E5C8"],
+["Oat Milk","#E8D5B5"],
+["Warm Sand","#DCC5A1"],
+["Biscuit","#D6B88F"],
+["Almond Milk","#EADCC5"],
+["Buttercream","#F1DDAF"],
+["Champagne Beige","#E6D0AA"],
+["Latte Foam","#DCC6A7"],
+["Honey Oat","#D7B98C"],
+["Shortbread","#E8CDA5"],
+["Desert Mirage","#D8C1A0"],
+["Pale Biscotti","#E5D3B5"],
+["Toasted Marshmallow","#DCC9AB"],
+["Cappuccino Foam","#CBB394"],
+["Ivory Dust","#E8DFC9"],
+["Cream Cheese","#F0E5CE"],
+["Suburban Kitchen","#CFC0A8"],
+["Vintage Linen","#D6C7AF"],
+["Expensive Wallpaper","#C9B89B"],
+["Beige Supreme","#DCC7A9"],
+["Wet Cardboard","#A99B87"],
+["Sad Beige","#C8BBA7"],
+["Unseasoned Rice","#E3DCCB"],
+["Grandma's Wallpaper","#B8A58C"],
+["Dusty Beige","#B5A48C"],
+["Mushroom Soup","#AA9984"],
+["Old Plaster","#C0B19A"],
+["Uninspired Office","#C9C0B1"],
+["Ancient Envelope","#BFAE96"],
+["Tax Return Beige","#B7A991"],
+["Microwaved Bread","#C6AE8F"],
+["Divorced Dad's Sofa","#AFA18D"],
+["Unseasoned Chicken","#D4C1A7"],
+["Abandoned IKEA","#B9AA91"],
+["Wet Printer Paper","#C8BCA9"],
+["Expired Mayonnaise","#D9CFAD"],
+["Sad Hotel Carpet","#AA9A80"],
+["Corporate Meeting Room","#C4BBA9"],
+["Toothpaste Beige","#D7CFBA"],
+["Divorce Settlement","#B5A58E"],
+["Depression in HEX","#A99E8E"],
+["Unwashed Teddy Bear","#C3AD91"],
+["Moldy Graham Cracker","#B9A17F"],
+["Public Bathroom Tile","#C8BDAA"],
+["Mandatory Team Building","#D0C2AA"],
+["Poverty Beige","#B2A28D"],
+["Beige Flavored Water","#DDD0B9"],
+["The Concept of Nothing","#C7BBA8"],
+["Landlord Special","#D0C5B2"],
+["Unpaid Internship","#B8AA96"],
+["Room Temperature Toast","#D0B997"],
+["Aggressively Neutral","#C6BBA8"],
+["Ancient Ceiling Fan","#BDAF99"],
+["Sad Beige Influencer","#D4C6AF"],
+["The Color of Regret","#AA9A86"],
+["Overcooked Pancake","#C5A982"],
+["Unseasoned Mashed Potato","#DED0B5"],
+["Abandoned Nursing Home","#B9AD9B"],
+["Emotional Damage","#C2B19A"],
+["Beige Flag","#D1C4AE"],
+["NPC Skin Tone","#C9B397"],
+["Last Slice of Bread","#D8C3A2"],
+["Corporate Beige Final Boss","#B4A58F"],
+["Crusty Croissant","#C7A77F"],
+["Forgotten Oatmeal","#BDAE96"],
+["Unseasoned Tofu","#E1D5BE"],
+["Hospital Waiting Room","#C2B7A4"],
+["Mildly Disappointing","#C8B89F"],
+["Beige Tax Evasion","#B6A48B"],
+["Slightly Stale Waffle","#D5BE9D"],
+["Grandpa's Curtains","#B9A98F"],
+["Overpriced Candle","#E2D2B8"],
+["Sad Potato","#C4AE91"],
+["Divorced Beige","#AFA18B"],
+["The Beige Apocalypse","#B8A68C"],
+["Unseasoned Lasagna","#D6C2A2"],
+["Dusty Croissant","#BFA78A"],
+["Corporate Prison","#B8B09F"],
+["Extremely Mid","#CBBDA8"],
+["Beige Final Final Boss","#AA9983"]
+];
+
+let score = 0;
+let streak = 0;
+let round = 0;
+let current = null;
+let available = [];
+let answered = false;
+let audioContext = null;
+
+const TOTAL_ROUNDS = 10;
+
+
+// WRONG ANSWER SOUND
+// Generated directly in the browser. No audio files needed.
+
+function playWrongSound() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    if (!audioContext) {
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sawtooth";
+
+    oscillator.frequency.setValueAtTime(
+      220, audioContext.currentTime
+    );
+
+    oscillator.frequency.exponentialRampToValueAtTime(
+      65, audioContext.currentTime + 0.65
+    );
+
+    gain.gain.setValueAtTime(
+      0.35, audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audioContext.currentTime + 0.7
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.7);
+
+  } catch (error) {
+    console.log("Audio unavailable");
+  }
+}
+
+
+// SHUFFLE AND LOAD SHADE
+
+function nextShade() {
+
+  if (round >= TOTAL_ROUNDS) {
+    endGame();
+    return;
+  }
+
+  if (available.length === 0) {
+    available = [...shades];
+
+    for (let i = available.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [available[i], available[j]] =
+      [available[j], available[i]];
+    }
+  }
+
+  current = available.pop();
+  answered = false;
+
+  document.getElementById("swatch").style.background =
+    current[1];
+
+  document.querySelector(".swatch-label").textContent =
+    "JUDGE THIS ABOMINATION";
+
+  document.getElementById("result").innerHTML =
+    "<span>Trust your beige instincts.</span>";
+
+  document.getElementById("hex").textContent = "??????";
+
+  document.querySelectorAll(".buttons button").forEach(button => {
+    button.disabled = false;
+  });
+
+  document.getElementById("round").textContent =
+    (round + 1) + "/" + TOTAL_ROUNDS;
+
+  document.getElementById("progress").style.width =
+    (round / TOTAL_ROUNDS * 100) + "%";
+}
+
+
+// VOTE
+
+function vote(choice) {
+
+  if (answered || !current) return;
+
+  answered = true;
+  round++;
+
+  // EXACTLY 25% PROBABILITY OF A POINT.
+  // YOUR ANSWER DOES NOT MATTER.
+
+  const correct = Math.random() < 0.25;
+
+  const result = document.getElementById("result");
+
+  if (correct) {
+
+    score++;
+    streak++;
+
+    const messages = [
+      "THE BEIGE GODS HAVE SPOKEN.",
+      "YOU GOT LUCKY.",
+      "TEMPORARY BEIGE GENIUS.",
+      "EVEN A BROKEN CLOCK IS RIGHT TWICE A DAY.",
+      "THE COUNCIL APPROVES. FOR NOW."
+    ];
+
+    result.innerHTML = `
+      <span class="verdict correct">✓</span>
+      <span class="verdict-text correct">CORRECT!</span>
+      <span>${messages[Math.floor(Math.random() * messages.length)]}</span>
+    `;
+
+  } else {
+
+    streak = 0;
+
+    const messages = [
+      "WRONG. EVEN THOUGH YOU DID NOTHING WRONG.",
+      "YOUR BEIGE LICENSE HAS BEEN REVOKED.",
+      "ABSOLUTELY DISGUSTING TASTE.",
+      "THE BEIGE COUNCIL IS DISAPPOINTED.",
+      "HOW COULD YOU DO THIS TO US.",
+      "INCORRECT. DON'T ASK QUESTIONS.",
+      "YOUR STREAK DIED FOR NOTHING.",
+      "DELETE YOUR EYEBALLS.",
+      "WE'RE CALLING YOUR INTERIOR DESIGNER.",
+      "THIS IS ENTIRELY YOUR FAULT. SOMEHOW.",
+      "THE BEIGE COMMUNITY WILL NEVER FORGIVE YOU."
+    ];
+
+    result.innerHTML = `
+      <span class="verdict wrong">✕</span>
+      <span class="verdict-text wrong">WRONG!</span>
+      <span>${messages[Math.floor(Math.random() * messages.length)]}</span>
+    `;
+
+    playWrongSound();
+  }
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("streak").textContent = streak;
+
+  document.getElementById("hex").textContent =
+    current[0] + " • " + current[1];
+
+  document.querySelector(".swatch-label").textContent =
+    current[0].toUpperCase();
+
+  document.getElementById("progress").style.width =
+    (round / TOTAL_ROUNDS * 100) + "%";
+
+  document.querySelectorAll(".buttons button").forEach(button => {
+    button.disabled = true;
+  });
+
+  document.getElementById("swatch").classList.remove("flash");
+  void document.getElementById("swatch").offsetWidth;
+  document.getElementById("swatch").classList.add("flash");
+
+  // AUTOMATICALLY MOVE TO NEXT QUESTION
+
+  setTimeout(() => {
+
+    if (round >= TOTAL_ROUNDS) {
+      endGame();
+    } else {
+      nextShade();
+    }
+
+  }, 1500);
+}
+
+
+// FINAL SCORE
+
+function endGame() {
+
+  document.getElementById("game-screen").style.display =
+    "none";
+
+  document.getElementById("final-screen").style.display =
+    "block";
+
+  document.getElementById("final-score").textContent =
+    score + "/10";
+
+  let message;
+
+  if (score === 0) {
+    message = "💀 ZERO. YOU ARE BANNED FROM BEIGE. FOREVER.";
+  } else if (score <= 2) {
+    message = "🤡 YOUR BEIGE TASTE IS A NATIONAL EMERGENCY.";
+  } else if (score <= 4) {
+    message = "😭 YOU HAVE THE INTERIOR DESIGN INSTINCTS OF A WET SOCK.";
+  } else if (score <= 6) {
+    message = "🧍 PAINFULLY MID. NOBODY IS IMPRESSED.";
+  } else if (score <= 8) {
+    message = "😳 NOT BAD. YOU MIGHT ACTUALLY KNOW BEIGE.";
+  } else {
+    message = "👑 THE BEIGE GODS HAVE CHOSEN YOU. YOU ARE THE CHOSEN ONE. (YOU GOT LUCKY.)";
+  }
+
+  document.getElementById("final-message").textContent =
+    message;
+}
+
+
+// RESTART
+
+function restartGame() {
+
+  score = 0;
+  streak = 0;
+  round = 0;
+  current = null;
+  available = [];
+
+  document.getElementById("score").textContent = "0";
+  document.getElementById("streak").textContent = "0";
+
+  document.getElementById("game-screen").style.display =
+    "block";
+
+  document.getElementById("final-screen").style.display =
+    "none";
+
+  document.getElementById("progress").style.width =
+    "0%";
+
+  document.getElementById("round").textContent = "1/10";
+
+  nextShade();
+}
+
+
+// START
+
+nextShade();
+
+</script>
+
+</body>
+</html>
